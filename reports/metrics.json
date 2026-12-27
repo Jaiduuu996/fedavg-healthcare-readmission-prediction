@@ -1,0 +1,90 @@
+{
+  "dataset": "UCI Diabetes 130-US Hospitals",
+  "dataset_sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+  "settings": {
+    "seed": 42,
+    "rounds": 20,
+    "local_epochs": 5,
+    "central_epochs": 100,
+    "learning_rate": 0.05,
+    "dirichlet_alpha": 0.5,
+    "threshold": 0.5
+  },
+  "splits": {
+    "train": {
+      "encounters": 65243,
+      "patients": 45771,
+      "readmitted_fraction": 0.46336005395214813
+    },
+    "validation": {
+      "encounters": 16370,
+      "patients": 11443,
+      "readmitted_fraction": 0.46010995723885156
+    },
+    "test": {
+      "encounters": 20153,
+      "patients": 14304,
+      "readmitted_fraction": 0.45348087133429266
+    }
+  },
+  "feature_count": 60,
+  "test_metrics": {
+    "Centralized": {
+      "accuracy": 0.6195603632213567,
+      "precision": 0.6409421677518192,
+      "recall": 0.36623262939052414,
+      "f1": 0.46612352900215864,
+      "roc_auc": 0.650278719960369,
+      "average_precision": 0.6118738437818176,
+      "log_loss": 0.6553708125233754,
+      "confusion_matrix": [
+        [
+          9139,
+          1875
+        ],
+        [
+          5792,
+          3347
+        ]
+      ]
+    },
+    "Federated": {
+      "accuracy": 0.6192626407978961,
+      "precision": 0.6434442270058709,
+      "recall": 0.3597767808294124,
+      "f1": 0.4615060706014457,
+      "roc_auc": 0.6501966590561967,
+      "average_precision": 0.6118227267079908,
+      "log_loss": 0.6559968581781943,
+      "confusion_matrix": [
+        [
+          9192,
+          1822
+        ],
+        [
+          5851,
+          3288
+        ]
+      ]
+    },
+    "Constant baseline": {
+      "accuracy": 0.5465191286657073,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.45348087133429266,
+      "log_loss": 0.6890093101150796,
+      "confusion_matrix": [
+        [
+          11014,
+          0
+        ],
+        [
+          9139,
+          0
+        ]
+      ]
+    }
+  }
+}
